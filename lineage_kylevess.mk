@@ -14,31 +14,86 @@
 # limitations under the License.
 #
 
-# Inherit from those products. Most specific first.
-$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+# Inherit from the trimmed AOSP base product (see base.mk).
+$(call inherit-product, device/samsung/kylevess/base.mk)
 
 # Inherit device configuration
 $(call inherit-product, device/samsung/kylevess/device.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
-
 # The kylevess system partition is only 907096000 bytes (865 MiB), unlike
-# kyleproxx's 1.2 GB partition. Drop duplicate/optional apps and tools that
-# are not needed for bring-up; keep the launcher, keyboard, browser, gallery,
-# camera (Snap), WebView, telephony, and all hardware HALs.
+# kyleproxx's 1.2 GB partition. Do not inherit common_full_phone.mk here:
+# inherit-product only records @inherit tags on Android 9, so packages added
+# by an inherited makefile cannot be removed with PRODUCT_PACKAGES filter-out.
+# Include common.mk directly so its package list is local and can be trimmed,
+# then add back the common_mobile/common_full_phone parts we want.
+include vendor/lineage/config/common.mk
+
+# common_mobile.mk (Backgrounds, LiveWallpapersPicker, PhotoTable and
+# Exchange2 dropped)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.config.notification_sound=Argon.ogg \
+    ro.config.alarm_alert=Hassium.ogg
+
+ifneq ($(TARGET_BUILD_VARIANT),user)
+# Thank you, please drive thru!
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.dun.override=0
+endif
+
+PRODUCT_PACKAGES += \
+    AudioFX \
+    Eleven \
+    ExactCalculator \
+    Jelly \
+    LockClock \
+    TrebuchetQuickStep \
+    WeatherProvider
+
+# Berry styles
+PRODUCT_PACKAGES += \
+    LineageBlackTheme \
+    LineageDarkTheme \
+    LineageBlackAccent \
+    LineageBlueAccent \
+    LineageBrownAccent \
+    LineageCyanAccent \
+    LineageGreenAccent \
+    LineageOrangeAccent \
+    LineagePinkAccent \
+    LineagePurpleAccent \
+    LineageRedAccent \
+    LineageYellowAccent
+
+# Charger
+PRODUCT_PACKAGES += \
+    charger_res_images
+
+# Custom off-mode charger
+ifeq ($(WITH_LINEAGE_CHARGER),true)
+PRODUCT_PACKAGES += \
+    lineage_charger_res_images \
+    font_log.png \
+    libhealthd.lineage
+endif
+
+# Media
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    media.recorder.show_manufacturer_and_model=true
+
+# common_full.mk (Recorder dropped)
+PRODUCT_SIZE := full
+
+# common_full_phone.mk
+PRODUCT_PACKAGES += \
+    LatinIME
+
+PRODUCT_PACKAGE_OVERLAYS += vendor/lineage/overlay/dictionaries
+
+# telephony.mk (included directly, like common.mk)
+include vendor/lineage/config/telephony.mk
+
+# Drop optional command-line tools and apps added by common.mk.
 PRODUCT_PACKAGES := $(filter-out \
-    Backgrounds \
-    Camera2 \
     Development \
-    EasterEgg \
-    Exchange2 \
-    LiveWallpapersPicker \
-    Music \
-    MusicFX \
-    OneTimeInitializer \
-    PhotoTable \
-    Recorder \
     Terminal \
     Updater \
     7z \
@@ -62,6 +117,7 @@ PRODUCT_PACKAGES := $(filter-out \
     ssh-keygen \
     start-ssh \
     unrar \
+    unzip \
     vim \
     wget \
     zip, \

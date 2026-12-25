@@ -84,12 +84,14 @@ stock firmware) and the recovery ramdisk is LZMA-compressed
 partition.
 
 The system partition is 865 MiB (`BOARD_SYSTEMIMAGE_PARTITION_SIZE :=
-907096000`), much smaller than kyleproxx's 1.2 GB partition. After inheriting
-Lineage's `common_full_phone.mk`, `lineage_kylevess.mk` filters out optional
-or duplicate apps and command-line tools so the image fits. When changing the
-package list, clear the staged system tree (`make installclean` or remove
-`out/target/product/kylevess/system` and `obj/PACKAGING`) so removed files do
-not linger in the target-files image.
+907096000`), much smaller than kyleproxx's 1.2 GB partition. On Android 9,
+`inherit-product` only records `@inherit` tags, so `PRODUCT_PACKAGES` cannot be
+filtered after inheriting `common_full_phone.mk`. Instead, `base.mk` carries a
+trimmed copy of the AOSP base package list and `lineage_kylevess.mk` includes
+`vendor/lineage/config/common.mk` directly, then filters out optional apps and
+command-line tools. When changing the package list, clear the staged system
+tree (`make installclean` or remove `out/target/product/kylevess/system` and
+`obj/PACKAGING`) so removed files do not linger in the target-files image.
 
 ## Notes
 
