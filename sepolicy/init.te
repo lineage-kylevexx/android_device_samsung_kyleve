@@ -1,0 +1,4 @@
+allow init efs_block_device:blk_file rw_file_perms;
+allow init modem_block_device:blk_file setattr;
+allow init param_block_device:lnk_file create;
+allow init sysfs_bcm_log:file { rw_file_perms setattr };

@@ -1,0 +1,2 @@
+persist.brcm.                   u:object_r:system_prop:s0
+brcm.ase.                       u:object_r:system_prop:s0
