@@ -134,6 +134,10 @@ ifeq ($(HOST_OS),linux)
 endif
 
 # Recovery
+# The recovery partition is only 8 MiB. With the XZ-compressed kernel, the
+# gzip-compressed Pie recovery ramdisk is too large, so compress it with LZMA
+# instead (the kernel defconfig enables CONFIG_RD_LZMA).
+LZMA_RAMDISK_TARGETS := recovery
 ifeq ($(BUILD_TWRP),true)
     TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/twrp.fstab.hawaii_ss_kylevess
 else

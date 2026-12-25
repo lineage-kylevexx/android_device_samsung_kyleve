@@ -77,6 +77,12 @@ product config) before `lunch` to select `twrp.fstab.hawaii_ss_kylevess`;
 there is no separate recovery defconfig, the lineage defconfig is used for
 both normal and TWRP builds.
 
+The recovery partition is 8 MiB. The kernel uses XZ compression (as in the
+stock firmware) and the recovery ramdisk is LZMA-compressed
+(`LZMA_RAMDISK_TARGETS := recovery` in BoardConfig.mk, with
+`CONFIG_RD_LZMA=y` in the kernel defconfig) so `recovery.img` fits the
+partition.
+
 ## Notes
 
 - SELinux is permissive (`androidboot.selinux=permissive` in the kernel
