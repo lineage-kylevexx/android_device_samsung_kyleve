@@ -83,6 +83,14 @@ stock firmware) and the recovery ramdisk is LZMA-compressed
 `CONFIG_RD_LZMA=y` in the kernel defconfig) so `recovery.img` fits the
 partition.
 
+The system partition is 865 MiB (`BOARD_SYSTEMIMAGE_PARTITION_SIZE :=
+907096000`), much smaller than kyleproxx's 1.2 GB partition. After inheriting
+Lineage's `common_full_phone.mk`, `lineage_kylevess.mk` filters out optional
+or duplicate apps and command-line tools so the image fits. When changing the
+package list, clear the staged system tree (`make installclean` or remove
+`out/target/product/kylevess/system` and `obj/PACKAGING`) so removed files do
+not linger in the target-files image.
+
 ## Notes
 
 - SELinux is permissive (`androidboot.selinux=permissive` in the kernel

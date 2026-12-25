@@ -23,6 +23,54 @@ $(call inherit-product, device/samsung/kylevess/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
+# The kylevess system partition is only 907096000 bytes (865 MiB), unlike
+# kyleproxx's 1.2 GB partition. Drop duplicate/optional apps and tools that
+# are not needed for bring-up; keep the launcher, keyboard, browser, gallery,
+# camera (Snap), WebView, telephony, and all hardware HALs.
+PRODUCT_PACKAGES := $(filter-out \
+    Backgrounds \
+    Camera2 \
+    Development \
+    EasterEgg \
+    Exchange2 \
+    LiveWallpapersPicker \
+    Music \
+    MusicFX \
+    OneTimeInitializer \
+    PhotoTable \
+    Recorder \
+    Terminal \
+    Updater \
+    7z \
+    bzip2 \
+    curl \
+    fsck.exfat \
+    fsck.ntfs \
+    htop \
+    lib7z \
+    mkfs.exfat \
+    mkfs.ntfs \
+    mount.ntfs \
+    pigz \
+    powertop \
+    rsync \
+    scp \
+    sftp \
+    ssh \
+    sshd \
+    sshd_config \
+    ssh-keygen \
+    start-ssh \
+    unrar \
+    vim \
+    wget \
+    zip, \
+    $(PRODUCT_PACKAGES))
+
+# These debug tools are only installed on eng/userdebug builds and add little
+# value on a 512 MB bring-up target.
+PRODUCT_PACKAGES_DEBUG := $(filter-out micro_bench procmem procrank,$(PRODUCT_PACKAGES_DEBUG))
+
 # Device identifier. This must come after all inclusions
 PRODUCT_NAME := lineage_kylevess
 PRODUCT_DEVICE := kylevess
