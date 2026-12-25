@@ -21,18 +21,14 @@ PRODUCT_COPY_FILES := \
 
 PRODUCT_LOCALES := en_US
 
-# generic_no_telephony.mk (Camera2, Music, MusicFX, EasterEgg and
-# OneTimeInitializer dropped)
+# generic_no_telephony.mk (Camera2, Gallery2, Music, MusicFX, EasterEgg,
+# OneTimeInitializer and the display-cutout emulation overlays dropped)
 PRODUCT_PACKAGES := \
     Bluetooth \
     BluetoothMidiService \
-    Gallery2 \
     Provision \
     SystemUI \
     SysuiDarkThemeOverlay \
-    DisplayCutoutEmulationDoubleOverlay \
-    DisplayCutoutEmulationCornerOverlay \
-    DisplayCutoutEmulationTallOverlay \
     WallpaperCropper
 
 PRODUCT_PACKAGES += \
@@ -42,12 +38,7 @@ PRODUCT_PACKAGES += \
     screenrecord
 
 PRODUCT_PACKAGES += \
-    librs_jni \
-    libvideoeditor_jni \
-    libvideoeditor_core \
-    libvideoeditor_osal \
-    libvideoeditor_videofilters \
-    libvideoeditorplayer
+    librs_jni
 
 PRODUCT_PACKAGES += \
     audio.primary.default \
@@ -66,17 +57,14 @@ PRODUCT_PACKAGES += \
     netutils-wrapper-1.0
 
 # core.mk (Browser2, Email, Launcher3QuickStep, BasicDreams, QuickSearchBox,
-# print stack, Traceur and vr dropped; TrebuchetQuickStep and Jelly are added
-# by lineage_kylevess.mk)
+# print stack, Traceur, vr, Calendar/CalendarProvider and DeskClock dropped;
+# TrebuchetQuickStep and Jelly are added by lineage_kylevess.mk)
 PRODUCT_PACKAGES += \
     BlockedNumberProvider \
     BookmarkProvider \
-    Calendar \
-    CalendarProvider \
     CaptivePortalLogin \
     CertInstaller \
     Contacts \
-    DeskClock \
     DocumentsUI \
     DownloadProviderUi \
     ExactCalculator \

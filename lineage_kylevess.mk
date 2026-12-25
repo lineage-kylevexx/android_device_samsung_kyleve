@@ -28,8 +28,8 @@ $(call inherit-product, device/samsung/kylevess/device.mk)
 # then add back the common_mobile/common_full_phone parts we want.
 include vendor/lineage/config/common.mk
 
-# common_mobile.mk (Backgrounds, LiveWallpapersPicker, PhotoTable and
-# Exchange2 dropped)
+# common_mobile.mk (Backgrounds, LiveWallpapersPicker, PhotoTable, Exchange2,
+# AudioFX, Eleven, LockClock and WeatherProvider dropped)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.config.notification_sound=Argon.ogg \
     ro.config.alarm_alert=Hassium.ogg
@@ -40,13 +40,9 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.dun.override=0
 endif
 
 PRODUCT_PACKAGES += \
-    AudioFX \
-    Eleven \
     ExactCalculator \
     Jelly \
-    LockClock \
-    TrebuchetQuickStep \
-    WeatherProvider
+    TrebuchetQuickStep
 
 # Berry styles
 PRODUCT_PACKAGES += \
