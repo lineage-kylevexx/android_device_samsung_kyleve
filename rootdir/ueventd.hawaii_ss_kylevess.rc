@@ -1,0 +1,47 @@
+# Graphics / multimedia (VideoCore IV, VCE, ISP, H.264)
+/dev/graphics/fb0           0666    system  graphics
+/dev/pmem                   0666    system  graphics
+/dev/ion                    0666    system  graphics
+/dev/vce                    0666    system  graphics
+/dev/mm_v3d                 0666    system  graphics
+/dev/mm_interlock           0666    system  graphics
+/dev/mmdma                  0660    system  graphics
+
+# Camera (unicam/ISP and V4L2 soc-camera)
+/dev/video0                 0660    system  camera
+/dev/video1                 0660    system  camera
+/dev/bcm_unicam             0660    system  camera
+/dev/bcm_isp                0660    system  camera
+/dev/mm_isp                 0660    system  camera
+
+# H.264 codec
+/dev/mm_h264                0660    media   media
+/dev/h264_ol                0660    media   media
+/dev/brcm_h264              0660    media   media
+
+# Modem IPC / logging
+/dev/bcm_irpc               0660    radio   radio
+/dev/bcm_fuse_ipc           0660    radio   radio
+/dev/bcm_security           0660    radio   root
+/dev/bcm_vsp                0666    system  system
+/dev/bcm_log                0660    system  system
+
+# GPS
+/dev/bcm_gps                0660    radio   radio
+/dev/bcm_gps_ctl            0660    gps     system
+
+# Partitions
+/dev/block/mmcblk0p1        0770    radio   system
+/dev/block/mmcblk0p11       0660    system  root
+
+# Misc
+/dev/mem                    0660    system  root
+/dev/logram                 0660    system  system
+/dev/bsc                    0660    system  system
+/dev/headset0               0660    system  audio
+/dev/ttyGS0                 0660    system  system
+/dev/snd/controlC0          0660    system  audio
+
+# Legacy android_usb adb function (no FunctionFS)
+/dev/android_adb            0660    adb     adb
+/dev/android_adb_enable     0660    adb     adb
