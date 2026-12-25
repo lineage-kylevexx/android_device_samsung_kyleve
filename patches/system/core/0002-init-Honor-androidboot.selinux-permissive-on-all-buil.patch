@@ -1,0 +1,33 @@
+From 18b78f2287858713ba60459354388794d483bb6f Mon Sep 17 00:00:00 2001
+From: kylevess-port <kylevess-port@localhost>
+Date: Fri, 25 Dec 2026 20:20:19 +0200
+Subject: [PATCH] init: Honor androidboot.selinux=permissive on all build
+ variants
+
+Allow devices being brought up with an incomplete SELinux policy to run
+the loaded policy in permissive mode from the kernel command line even on
+user builds. Without androidboot.selinux=permissive the default remains
+enforcing.
+---
+ init/selinux.cpp | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/init/selinux.cpp b/init/selinux.cpp
+index 0ba5c4a..9e713e9 100644
+--- a/init/selinux.cpp
++++ b/init/selinux.cpp
+@@ -89,10 +89,7 @@ EnforcingStatus StatusFromCmdline() {
+ }
+ 
+ bool IsEnforcing() {
+-    if (ALLOW_PERMISSIVE_SELINUX) {
+-        return StatusFromCmdline() == SELINUX_ENFORCING;
+-    }
+-    return true;
++    return StatusFromCmdline() == SELINUX_ENFORCING;
+ }
+ 
+ // Forks, executes the provided program in the child, and waits for the completion in the parent.
+-- 
+2.56.1
+
