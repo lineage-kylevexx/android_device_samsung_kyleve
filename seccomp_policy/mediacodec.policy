@@ -3,4 +3,7 @@ pselect6: 1
 eventfd2: 1
 sendto: 1
 recvfrom: 1
+vfork: 1
+execve: 1
+wait4: 1
 
