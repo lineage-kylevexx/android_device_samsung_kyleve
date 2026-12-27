@@ -15,8 +15,8 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_kylevess.mk
+    $(LOCAL_DIR)/lineage_kyleve.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_kylevess-userdebug \
-    lineage_kylevess-eng
+    lineage_kyleve-userdebug \
+    lineage_kyleve-eng

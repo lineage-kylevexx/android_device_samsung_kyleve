@@ -14,12 +14,12 @@
 # limitations under the License.
 #
 
-LOCAL_PATH := device/samsung/kylevess
+LOCAL_PATH := device/samsung/kyleve
 
 # Proprietary files
-$(call inherit-product, vendor/samsung/kylevess/kylevess-vendor.mk)
+$(call inherit-product, vendor/samsung/kyleve/kyleve-vendor.mk)
 
-# Shipped with Android 4.1.2 (JZO54K.S7390XXUANI1): non-Treble, no /vendor partition
+# Shipped with Android 4.1.2 (JZO54K.S7392XXUANI1): non-Treble, no /vendor partition
 PRODUCT_SHIPPING_API_LEVEL := 16
 
 # Soong namespace (shims/, sensors/)
@@ -76,11 +76,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # Ramdisk
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/fstab.hawaii_ss_kylevess:$(TARGET_COPY_OUT_ROOT)/fstab.hawaii_ss_kylevess \
-    $(LOCAL_PATH)/rootdir/init.hawaii_ss_kylevess.rc:$(TARGET_COPY_OUT_ROOT)/init.hawaii_ss_kylevess.rc \
+    $(LOCAL_PATH)/rootdir/fstab.hawaii_ss_kyleve:$(TARGET_COPY_OUT_ROOT)/fstab.hawaii_ss_kyleve \
+    $(LOCAL_PATH)/rootdir/init.hawaii_ss_kyleve.rc:$(TARGET_COPY_OUT_ROOT)/init.hawaii_ss_kyleve.rc \
     $(LOCAL_PATH)/rootdir/init.bcm2166x.usb.rc:$(TARGET_COPY_OUT_ROOT)/init.bcm2166x.usb.rc \
     $(LOCAL_PATH)/rootdir/init.log.rc:$(TARGET_COPY_OUT_ROOT)/init.log.rc \
-    $(LOCAL_PATH)/rootdir/ueventd.hawaii_ss_kylevess.rc:$(TARGET_COPY_OUT_ROOT)/ueventd.hawaii_ss_kylevess.rc
+    $(LOCAL_PATH)/rootdir/ueventd.hawaii_ss_kyleve.rc:$(TARGET_COPY_OUT_ROOT)/ueventd.hawaii_ss_kyleve.rc
 
 # Keylayouts
 PRODUCT_COPY_FILES += \
@@ -94,7 +94,7 @@ PRODUCT_COPY_FILES += \
 # Audio
 PRODUCT_PACKAGES += \
     android.hardware.audio@2.0-impl \
-    audio.primary.kylevess \
+    audio.primary.kyleve \
     android.hardware.audio.effect@2.0-impl \
     audio.a2dp.default \
     audio.r_submix.default \
@@ -129,7 +129,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     camera2.portability.force_api=1 \
     ro.hardware.camera=hawaii_wrapper \
-    ro.hardware.audio.primary=kylevess
+    ro.hardware.audio.primary=kyleve
 
 # Charger
 PRODUCT_PACKAGES += \
@@ -242,12 +242,12 @@ PRODUCT_PROPERTY_OVERRIDES += \
     rild.libpath=/system/vendor/lib/libbrcm_ril_wrapper.so \
     vendor.rild.libpath=/system/vendor/lib/libbrcm_ril_wrapper.so \
     ro.ril.telephony.mqanelements=6 \
-    ro.telephony.default_network=0 \
+    ro.telephony.default_network=0,0 \
     ro.telephony.call_ring.multiple=false \
     ro.telephony.call_ring=0 \
-    persist.radio.multisim.config=none \
-    ro.multisim.simslotcount=1 \
-    mobiledata.interfaces=rmnet0 \
+    persist.radio.multisim.config=dsds \
+    ro.multisim.simslotcount=2 \
+    mobiledata.interfaces=rmnet0,rmnet1 \
     ro.ril.hsxpa=1 \
     ro.ril.gprsclass=10
 

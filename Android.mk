@@ -16,6 +16,6 @@
 
 LOCAL_PATH := $(call my-dir)
 
-ifeq ($(TARGET_DEVICE),kylevess)
+ifeq ($(TARGET_DEVICE),kyleve)
 include $(call all-makefiles-under,$(LOCAL_PATH))
 endif

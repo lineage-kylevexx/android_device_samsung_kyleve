@@ -8,7 +8,7 @@
 
 set -e
 
-DEVICE=kylevess
+DEVICE=kyleve
 VENDOR=samsung
 
 INITIAL_COPYRIGHT_YEAR=2016

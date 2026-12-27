@@ -8,7 +8,7 @@
 
 set -e
 
-DEVICE=kylevess
+DEVICE=kyleve
 VENDOR=samsung
 
 # Load extract_utils and do some sanity checks
@@ -50,8 +50,8 @@ setup_vendor "$DEVICE" "$VENDOR" "$LINEAGE_ROOT" false "$CLEAN_VENDOR"
 
 extract "$MY_DIR"/proprietary-files.txt "$SRC" "$SECTION"
 
-# The stock GT-S7390 system differs from the kylevess LineageOS 11 build for
-# these nine blobs; keep the LOS11 versions used by the upstream kylevess
+# The stock GT-S7392 system differs from the kyleve LineageOS 11 build for
+# these nine blobs; keep the LOS11 versions used by the upstream kyleve
 # vendor tree. Point LOS11_SRC at the LOS11 system directory (the directory
 # containing lib/, bin/, etc/) to restore them after extracting from stock.
 LOS11_BLOBS=(
@@ -72,7 +72,7 @@ if [ -n "$LOS11_SRC" ]; then
     done
 else
     echo "NOTE: extracted the stock versions of the nine blobs that differ from"
-    echo "      kylevess LOS11. Set LOS11_SRC to the LOS11 system directory to"
+    echo "      kyleve LOS11. Set LOS11_SRC to the LOS11 system directory to"
     echo "      restore the LOS11 versions (see proprietary-files.txt)."
 fi
 

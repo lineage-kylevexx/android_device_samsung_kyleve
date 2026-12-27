@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- LineageOS 16.0 for Samsung Galaxy Trend (GT-S7390, kylevess).
+<!-- LineageOS 16.0 for Samsung Galaxy Trend (GT-S7392, kyleve).
      Update the remote to your fork hosting the lineage-16.0 branches, copy to
-     .repo/local_manifests/kylevess.xml, sync, then run
-     device/samsung/kylevess/patches/apply.sh -->
+     .repo/local_manifests/kyleve.xml, sync, then run
+     device/samsung/kyleve/patches/apply.sh -->
 <manifest>
-    <remote name="kylevess" fetch="https://github.com/benjamin7150" />
+    <remote name="kyleve" fetch="https://github.com/benjamin7150" />
 
-    <project name="android_device_samsung_kylevess" path="device/samsung/kylevess"
-             remote="kylevess" revision="lineage-16.0" />
-    <project name="android_vendor_samsung_kyleve" path="vendor/samsung/kylevess"
-             remote="kylevess" revision="lineage-16.0" />
-    <project name="android_kernel_samsung_kylevexx" path="kernel/samsung/kylevess"
-             remote="kylevess" revision="lineage-16.0" />
+    <project name="android_device_samsung_kyleve" path="device/samsung/kyleve"
+             remote="kyleve" revision="lineage-16.0" />
+    <project name="android_vendor_samsung_kyleve" path="vendor/samsung/kyleve"
+             remote="kyleve" revision="lineage-16.0" />
+    <project name="android_kernel_samsung_kylevexx" path="kernel/samsung/kyleve"
+             remote="kyleve" revision="lineage-16.0" />
 
     <!-- Samsung HIDL libril and macloader/wifiloader -->
     <project name="LineageOS/android_hardware_samsung" path="hardware/samsung"

@@ -10,8 +10,8 @@ on init
     symlink /dev/block/mmcblk0p11 /dev/block/param
 
 on fs
-    mount_all /fstab.hawaii_ss_kylevess
-    swapon_all /fstab.hawaii_ss_kylevess
+    mount_all /fstab.hawaii_ss_kyleve
+    swapon_all /fstab.hawaii_ss_kyleve
 
     write /proc/sys/net/ipv4/tcp_mtu_probing 1
 

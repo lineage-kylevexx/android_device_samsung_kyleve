@@ -50,9 +50,10 @@ typedef int (*brcm_state_request_t)(int sim_id);
 static radio_functions_t s_functions;
 static brcm_state_request_t s_real_state_request;
 
-/* Called as onStateRequest() or onStateRequest(RIL_SOCKET_1); either way SIM 1. */
-static int wrapped_state_request(void) {
-    return s_real_state_request(1);
+/* Dual-SIM libril passes RIL_SOCKET_ID (0-based); Broadcom RIL expects 1-based simId. */
+static int wrapped_state_request(int socket_id) {
+    int sim_id = (socket_id == 1) ? 2 : 1;
+    return s_real_state_request(sim_id);
 }
 
 const radio_functions_t *RIL_Init(const void *env, int argc, char **argv) {

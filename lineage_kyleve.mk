@@ -15,12 +15,12 @@
 #
 
 # Inherit from the trimmed AOSP base product (see base.mk).
-$(call inherit-product, device/samsung/kylevess/base.mk)
+$(call inherit-product, device/samsung/kyleve/base.mk)
 
 # Inherit device configuration
-$(call inherit-product, device/samsung/kylevess/device.mk)
+$(call inherit-product, device/samsung/kyleve/device.mk)
 
-# The kylevess system partition is only 907096000 bytes (865 MiB), unlike
+# The kyleve system partition is only 907096000 bytes (865 MiB), unlike
 # kyleproxx's 1.2 GB partition. Do not inherit common_full_phone.mk here:
 # inherit-product only records @inherit tags on Android 9, so packages added
 # by an inherited makefile cannot be removed with PRODUCT_PACKAGES filter-out.
@@ -124,13 +124,13 @@ PRODUCT_PACKAGES := $(filter-out \
 PRODUCT_PACKAGES_DEBUG := $(filter-out micro_bench procmem procrank,$(PRODUCT_PACKAGES_DEBUG))
 
 # Device identifier. This must come after all inclusions
-PRODUCT_NAME := lineage_kylevess
-PRODUCT_DEVICE := kylevess
+PRODUCT_NAME := lineage_kyleve
+PRODUCT_DEVICE := kyleve
 PRODUCT_BRAND := samsung
 PRODUCT_MANUFACTURER := samsung
-PRODUCT_MODEL := GT-S7390
+PRODUCT_MODEL := GT-S7392
 PRODUCT_CHARACTERISTICS := phone
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRODUCT_NAME=kylevess \
-    TARGET_DEVICE=kylevess
+    PRODUCT_NAME=kyleve \
+    TARGET_DEVICE=kyleve

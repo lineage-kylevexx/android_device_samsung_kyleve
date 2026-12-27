@@ -17,7 +17,7 @@
 // Primary audio HAL: Pie-sized structs around the stock KitKat
 // audio.primary.hawaii (selected with ro.hardware.audio.primary).
 cc_library_shared {
-    name: "audio.primary.kylevess",
+    name: "audio.primary.kyleve",
     relative_install_path: "hw",
     vendor: true,
     srcs: ["audio_hw_wrapper.c"],

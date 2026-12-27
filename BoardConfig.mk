@@ -14,10 +14,10 @@
 # limitations under the License.
 #
 
-DEVICE_PATH := device/samsung/kylevess
+DEVICE_PATH := device/samsung/kyleve
 
 # Inherit from the proprietary version
--include vendor/samsung/kylevess/BoardConfigVendor.mk
+-include vendor/samsung/kyleve/BoardConfigVendor.mk
 
 BOARD_VENDOR := samsung
 
@@ -39,7 +39,7 @@ TARGET_CPU_SMP := false
 TARGET_USES_64_BIT_BINDER := false
 
 # Assert
-TARGET_OTA_ASSERT_DEVICE := kylevess,S7390,GT-S7390,hawaii
+TARGET_OTA_ASSERT_DEVICE := kyleve,S7392,GT-S7392,hawaii
 
 # Kernel
 BOARD_KERNEL_BASE := 0x82000000
@@ -47,10 +47,10 @@ BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_IMAGE_NAME := zImage
 BOARD_KERNEL_CMDLINE := androidboot.selinux=permissive
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100
-TARGET_KERNEL_SOURCE := kernel/samsung/kylevess
+TARGET_KERNEL_SOURCE := kernel/samsung/kyleve
 TARGET_KERNEL_ARCH := arm
 TARGET_KERNEL_HEADER_ARCH := arm
-TARGET_KERNEL_CONFIG := bcm21664_hawaii_ss_kylevess_rev00_lineage_defconfig
+TARGET_KERNEL_CONFIG := bcm21664_hawaii_ss_kyleve_rev00_lineage_defconfig
 
 # SELinux: init starts permissive when androidboot.selinux=permissive is on the
 # kernel command line (see kernel defconfig CONFIG_CMDLINE and the init patch).
@@ -139,9 +139,9 @@ endif
 # instead (the kernel defconfig enables CONFIG_RD_LZMA).
 LZMA_RAMDISK_TARGETS := recovery
 ifeq ($(BUILD_TWRP),true)
-    TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/twrp.fstab.hawaii_ss_kylevess
+    TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/twrp.fstab.hawaii_ss_kyleve
 else
-    TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/fstab.hawaii_ss_kylevess
+    TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/fstab.hawaii_ss_kyleve
 endif
 TARGET_RECOVERY_DENSITY := hdpi
 BOARD_HAS_NO_MISC_PARTITION := true
@@ -215,3 +215,6 @@ TW_NO_CPU_TEMP := true
 RECOVERY_SDCARD_ON_DATA := true
 RECOVERY_GRAPHICS_USE_LINELENGTH := true
 endif
+
+# Dual SIM (GT-S7392)
+SIM_COUNT := 2
