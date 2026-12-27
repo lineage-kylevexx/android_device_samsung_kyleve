@@ -1,0 +1,3 @@
+# Capacitive touchkeys on ist30xx_ts_input (Menu repurposed as Recents / APP_SWITCH)
+key 139   APP_SWITCH
+key 158   BACK

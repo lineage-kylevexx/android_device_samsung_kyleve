@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Home (1), Back (2), Menu (4) and volume rocker (64). -->
-    <integer name="config_deviceHardwareKeys">71</integer>
+    <!-- Home (1), Back (2), App Switch / Recents (16) and volume rocker (64). -->
+    <integer name="config_deviceHardwareKeys">83</integer>
 
     <!-- Home (1) and volume rocker (64) can wake the device. -->
     <integer name="config_deviceHardwareWakeKeys">65</integer>
 
-    <!-- No dedicated app switch key. Hold Home to open Recents. -->
-    <integer name="config_longPressOnHomeBehavior">2</integer>
+    <!-- Dedicated Recents key (repurposed from Menu). -->
+    <integer name="config_longPressOnHomeBehavior">0</integer>
 </resources>

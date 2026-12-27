@@ -184,7 +184,6 @@ media/battery_charging_90.qmg:vendor/media/battery_charging_90.qmg
 media/battery_charging_95.qmg:vendor/media/battery_charging_95.qmg
 media/battery_error.qmg:vendor/media/battery_error.qmg
 media/chargingwarning.qmg:vendor/media/chargingwarning.qmg
-usr/idc/Vendor_0001_Product_0001_Version_0100.idc:vendor/usr/idc/Vendor_0001_Product_0001_Version_0100.idc
 usr/idc/sec_touchscreen.idc:vendor/usr/idc/sec_touchscreen.idc
 usr/keychars/bcm_keypad_v2.kcm:vendor/usr/keychars/bcm_keypad_v2.kcm
 usr/lib/alsa-lib/libasound_module_pcm_bcmfilter.so

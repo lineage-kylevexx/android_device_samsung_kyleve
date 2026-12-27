@@ -1,0 +1,13 @@
+# Keylayout for Hawaii gpio-keys and bcm_keypad_v2 (referenced by Vendor_0001_Product_0001_Version_0100.idc)
+key 102   HOME
+key 114   VOLUME_DOWN
+key 115   VOLUME_UP
+key 116   POWER
+key 139   APP_SWITCH
+key 158   BACK
+key 212   CAMERA
+key 232   DPAD_CENTER
+key 103   DPAD_UP
+key 105   DPAD_LEFT
+key 106   DPAD_RIGHT
+key 108   DPAD_DOWN
