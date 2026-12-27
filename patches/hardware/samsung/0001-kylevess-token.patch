@@ -17,7 +17,7 @@ index c80806c..31abd87 100644
  
      pRI->token = serial;
 +#ifdef KYLEVESS_SAMSUNG_RIL_H
-+    pRI->brcmSimId = 1;  // Single-SIM kylevess legacy RIL uses one-based IDs.
++    pRI->brcmSimId = slotId + 1;  // Broadcom legacy RIL uses one-based SIM IDs (1 or 2).
 +#endif
      pRI->pCI = pCI;
      pRI->socket_id = socket_id;
