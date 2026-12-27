@@ -34,17 +34,45 @@ PRODUCT_AAPT_PREF_CONFIG := hdpi
 TARGET_SCREEN_HEIGHT := 800
 TARGET_SCREEN_WIDTH := 480
 
-# Memory: 512 MB RAM, single-core SoC
+# Memory: 512 MB RAM, single-core SoC (Android Go profile)
+$(call inherit-product-if-exists, build/make/target/product/go_defaults_512.mk)
 $(call inherit-product, frameworks/native/build/phone-hdpi-512-dalvik-heap.mk)
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.config.low_ram=true \
-    ro.config.max_starting_bg=6 \
-    ro.sys.fw.bg_apps_limit=7 \
+    ro.config.max_starting_bg=2 \
+    ro.sys.fw.bg_apps_limit=3 \
+    ro.lmk.critical_upgrade=true \
+    ro.lmk.upgrade_pressure=40 \
+    ro.lmk.downgrade_pressure=60 \
+    ro.lmk.kill_heaviest_task=false \
+    ro.statsd.enable=false \
+    ro.logd.size=64K \
     dalvik.vm.madvise-random=true \
     dalvik.vm.dex2oat-threads=1 \
     dalvik.vm.image-dex2oat-threads=1 \
-    ro.sys.fw.dex2oat_thread_count=1
+    ro.sys.fw.dex2oat_thread_count=1 \
+    dalvik.vm.dex2oat-Xms=32m \
+    dalvik.vm.dex2oat-Xmx=128m \
+    dalvik.vm.image-dex2oat-Xms=32m \
+    dalvik.vm.image-dex2oat-Xmx=64m \
+    dalvik.vm.dex2oat-minidebuginfo=false \
+    pm.dexopt.first-boot=quicken \
+    pm.dexopt.boot=quicken \
+    pm.dexopt.install=quicken \
+    pm.dexopt.shared=quicken \
+    pm.dexopt.downgrade_after_inactive_days=10 \
+    ro.hwui.texture_cache_size=12 \
+    ro.hwui.layer_cache_size=8 \
+    ro.hwui.r_buffer_cache_size=2 \
+    ro.hwui.path_cache_size=4 \
+    ro.hwui.gradient_cache_size=0.5 \
+    ro.hwui.drop_shadow_cache_size=2 \
+    ro.hwui.texture_cache_flushrate=0.5 \
+    ro.hwui.text_small_cache_width=1024 \
+    ro.hwui.text_small_cache_height=512 \
+    ro.hwui.text_large_cache_width=2048 \
+    ro.hwui.text_large_cache_height=512
 
 # Ramdisk
 PRODUCT_COPY_FILES += \
@@ -59,6 +87,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayouts/bcm_headset.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/bcm_headset.kl \
     $(LOCAL_PATH)/keylayouts/bcm_keypad_v2.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/bcm_keypad_v2.kl \
     $(LOCAL_PATH)/keylayouts/gpio-keys.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/gpio-keys.kl \
+    $(LOCAL_PATH)/keylayouts/hawaii.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/hawaii.kl \
+    $(LOCAL_PATH)/keylayouts/ist30xx_ts_input.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/ist30xx_ts_input.kl \
     $(LOCAL_PATH)/keylayouts/samsung-keypad.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/samsung-keypad.kl
 
 # Audio
@@ -270,7 +300,7 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
 
 # Misc
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.ksm.default=1 \
+    ro.ksm.default=0 \
     ro.sf.lcd_density=240 \
     ro.config.nocheckin=1 \
     ro.com.google.locationfeatures=1 \

@@ -68,11 +68,14 @@ on boot
     # Lowmemorykiller
     write /sys/module/lowmemorykiller/parameters/min_interval 500
 
-    # KSM / VM
+    # KSM / VM (keep KSM off on single-core Pie; tune aggressively for ZRAM)
     write /sys/kernel/mm/ksm/pages_to_scan 100
     write /sys/kernel/mm/ksm/sleep_millisecs 500
-    write /sys/kernel/mm/ksm/run 1
+    write /sys/kernel/mm/ksm/run 0
     write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/vfs_cache_pressure 100
+    write /proc/sys/vm/min_free_kbytes 4096
 
     # Display / backlight (TPS61158, only panel backlight exists)
     setprop fb.force.dithering 1
@@ -275,8 +278,18 @@ on boot
 
 on property:sys.boot_completed=1
     write /sys/module/pwr_mgr/parameters/pm_late_init 1
-    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor ondemand
-    write /sys/block/mmcblk0/queue/scheduler cfq
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor interactive
+    write /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq 1000000
+    write /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load 70
+    write /sys/devices/system/cpu/cpufreq/interactive/min_sample_time 60000
+    write /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay 20000
+    write /sys/devices/system/cpu/cpufreq/interactive/timer_rate 20000
+    chown system system /sys/devices/system/cpu/cpufreq/interactive/boostpulse
+    chmod 0220 /sys/devices/system/cpu/cpufreq/interactive/boostpulse
+    write /sys/block/mmcblk0/queue/scheduler sio
+    write /sys/block/mmcblk0/queue/read_ahead_kb 128
+    write /sys/block/mmcblk0/queue/iostats 0
+    write /sys/block/mmcblk0/queue/add_random 0
     write /proc/sys/vm/dirty_bytes 14680064
     write /proc/sys/vm/dirty_background_bytes 2097152
 
@@ -342,6 +355,7 @@ service wpa_supplicant /system/vendor/bin/hw/wpa_supplicant \
 # late_start: libshim_gps waits for sensorservice before glgps' main() runs.
 service gpsd /system/vendor/bin/glgps -c /system/vendor/etc/gps/glconfig.xml
     class late_start
+    disabled
     socket gps seqpacket 0660 gps system
     user gps
     group system inet net_raw sdcard_rw
@@ -352,3 +366,12 @@ service bkmgrd /system/vendor/bin/bkmgrd
     user root
     group radio system log root
     oneshot
+
+# Sensors HAL needs input group to open /dev/input/event0 (BMA254 accelerometer)
+service vendor.sensors-hal-1-0 /vendor/bin/hw/android.hardware.sensors@1.0-service
+    override
+    class hal
+    user system
+    group system input wakelock
+    capabilities BLOCK_SUSPEND
+    rlimit rtprio 10 10
