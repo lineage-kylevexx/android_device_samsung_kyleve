@@ -19,6 +19,7 @@ PATCH_MARKER="$TOP/.kylevess-patches-applied"
 PROJECTS="
 bionic
 system/core
+frameworks/base
 frameworks/native
 frameworks/av
 hardware/samsung

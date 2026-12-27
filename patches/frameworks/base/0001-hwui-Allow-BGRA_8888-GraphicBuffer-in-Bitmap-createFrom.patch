@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kylevess-port <kylevess-port@localhost>
+Date: Sun, 27 Dec 2026 13:50:00 +0200
+Subject: [PATCH] hwui: Allow PIXEL_FORMAT_BGRA_8888 in Bitmap::createFrom(GraphicBuffer)
+
+With BOARD_EGL_WORKAROUND_BUG_10194508 enabled for Broadcom VideoCore IV,
+eglCreateWindowSurface sets NATIVE_WINDOW_FORMAT to PIXEL_FORMAT_BGRA_8888.
+ThreadedRenderer.createHardwareBitmap (used by SystemUI GlobalScreenshot)
+passes the resulting GraphicBuffer to Bitmap::createFrom(), which previously
+returned nullptr for BGRA_8888 and caused a SIGSEGV in createBitmap().
+
+Accept PIXEL_FORMAT_BGRA_8888 alongside RGBA_8888 / RGBA_FP16.
+---
+ libs/hwui/hwui/Bitmap.cpp | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/libs/hwui/hwui/Bitmap.cpp b/libs/hwui/hwui/Bitmap.cpp
+index 1111111..2222222 100644
+--- a/libs/hwui/hwui/Bitmap.cpp
++++ b/libs/hwui/hwui/Bitmap.cpp
+@@ -160,7 +160,8 @@ sk_sp<Bitmap> Bitmap::createFrom(sp<GraphicBuffer> graphicBuffer) {
+     if (!graphicBuffer.get()) {
+         return nullptr;
+     }
+-    if (graphicBuffer->getPixelFormat() != PIXEL_FORMAT_RGBA_8888 &&
++    if (graphicBuffer->getPixelFormat() != PIXEL_FORMAT_RGBA_8888 &&
++            graphicBuffer->getPixelFormat() != PIXEL_FORMAT_BGRA_8888 &&
+             graphicBuffer->getPixelFormat() != PIXEL_FORMAT_RGBA_FP16) {
+         return nullptr;
+     }
+-- 
+2.43.0
